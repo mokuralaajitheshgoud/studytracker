@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTracker Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>StudyTracker</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-list-check"></i> Tasks</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i> Flashcards</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-chart-simple"></i> Analytics</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="user-info">
+                    <span class="user-name">User</span>
+                    <span class="user-streak"><i class="fa-solid fa-fire"></i> <span id="streak-counter">0</span> Day Streak</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Welcome back! Here's your actionable data for today.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn"><i class="fa-solid fa-bell"></i></button>
+                    <button class="icon-btn"><i class="fa-solid fa-gear"></i></button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                
+                <!-- Pomodoro Timer Widget -->
+                <section class="widget pomodoro-widget glass-panel">
+                    <div class="widget-header">
+                        <h2><i class="fa-solid fa-stopwatch"></i> Focus Timer</h2>
+                    </div>
+                    <div class="timer-display">
+                        <svg class="progress-ring" width="200" height="200">
+                            <circle class="progress-ring__circle" stroke="var(--primary-color)" stroke-width="8" fill="transparent" r="90" cx="100" cy="100"/>
+                        </svg>
+                        <div class="time-left" id="timer-display">25:00</div>
+                        <div class="timer-mode" id="timer-mode">Pomodoro</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="start-btn" class="primary-btn"><i class="fa-solid fa-play"></i> Focus Now</button>
+                        <button id="pause-btn" class="secondary-btn hidden"><i class="fa-solid fa-pause"></i> Pause</button>
+                        <button id="reset-btn" class="icon-btn"><i class="fa-solid fa-rotate-right"></i></button>
+                    </div>
+                    <div class="timer-settings">
+                        <span id="session-count">Sessions: 0</span>
+                    </div>
+                </section>
+
+                <!-- High Priority Tasks Widget -->
+                <section class="widget tasks-widget glass-panel">
+                    <div class="widget-header">
+                        <h2><i class="fa-solid fa-list"></i> High Priority</h2>
+                        <button class="icon-btn" id="add-task-btn"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="task-input-container hidden" id="task-input-container">
+                        <input type="text" id="new-task-input" placeholder="What needs to be done?">
+                        <select id="new-task-subject">
+                            <option value="Math">Math</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Programming">Programming</option>
+                        </select>
+                        <button id="save-task-btn" class="primary-btn small">Add</button>
+                    </div>
+                    <ul class="task-list" id="task-list">
+                        <!-- Tasks will be injected here -->
+                    </ul>
+                </section>
+
+                <!-- Spaced Repetition Due Widget -->
+                <section class="widget sm2-widget glass-panel">
+                    <div class="widget-header">
+                        <h2><i class="fa-solid fa-brain"></i> Due for Review</h2>
+                    </div>
+                    <div class="due-cards-summary">
+                        <div class="due-count" id="due-count">0</div>
+                        <div class="due-label">Cards Due Today</div>
+                    </div>
+                    <div class="review-area" id="review-area">
+                        <div class="card-display hidden" id="card-display">
+                            <div class="card-front" id="card-front">Front of card</div>
+                            <button id="show-answer-btn" class="primary-btn">Show Answer</button>
+                            <div class="card-back hidden" id="card-back">Back of card</div>
+                            <div class="quality-controls hidden" id="quality-controls">
+                                <p>How well did you know this?</p>
+                                <div class="quality-buttons">
+                                    <button class="quality-btn q-0" data-q="0">Again (0)</button>
+                                    <button class="quality-btn q-3" data-q="3">Hard (3)</button>
+                                    <button class="quality-btn q-4" data-q="4">Good (4)</button>
+                                    <button class="quality-btn q-5" data-q="5">Easy (5)</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="start-review-btn" class="primary-btn full-width">Start Review</button>
+                    </div>
+                </section>
+
+                <!-- Data Visualization Widget -->
+                <section class="widget chart-widget glass-panel">
+                    <div class="widget-header">
+                        <h2><i class="fa-solid fa-chart-column"></i> Time Spent (Last 7 Days)</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="studyChart"></canvas>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="db.js"></script>
+    <script src="sm2.js"></script>
+    <script src="pomodoro.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

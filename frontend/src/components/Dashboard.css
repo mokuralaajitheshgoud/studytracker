@@ -1,0 +1,81 @@
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: minmax(min-content, max-content);
+    gap: 1.5rem;
+}
+
+.widget-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.pomodoro-wrapper { grid-column: span 4; }
+.tasks-widget { grid-column: span 4; }
+.sm2-widget { grid-column: span 4; display: flex; flex-direction: column; }
+.chart-wrapper { grid-column: span 12; height: 350px; }
+
+.task-input-container {
+    display: flex; 
+    gap: 0.5rem; 
+    margin-bottom: 1rem;
+}
+
+.task-input-container input {
+    flex-grow: 1;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-sm);
+}
+
+.task-list { 
+    list-style: none; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 0.75rem; 
+    max-height: 300px; 
+    overflow-y: auto; 
+    padding-right: 0.5rem; 
+}
+
+.task-item {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--glass-border);
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius-sm);
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.task-item:hover { background: rgba(0,0,0,0.3); }
+
+.task-content { display: flex; align-items: center; gap: 0.75rem; }
+.task-checkbox { 
+    width: 20px; 
+    height: 20px; 
+    border-radius: 4px; 
+    border: 2px solid var(--primary-color);
+    transition: all 0.2s;
+}
+
+.task-checkbox.checked { background: var(--primary-color); }
+.task-text { font-weight: 500; }
+.task-item.completed .task-text { text-decoration: line-through; color: var(--text-muted); }
+
+.due-cards-summary { text-align: center; margin: 1rem 0 2rem; }
+.due-count { font-size: 3.5rem; font-weight: 700; color: var(--accent-color); line-height: 1; }
+.due-label { color: var(--text-muted); }
+.review-area { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+
+@media (max-width: 1024px) {
+    .pomodoro-wrapper, .tasks-widget, .sm2-widget { grid-column: span 6; }
+}
+
+@media (max-width: 768px) {
+    .pomodoro-wrapper, .tasks-widget, .sm2-widget, .chart-wrapper { grid-column: span 12; }
+}
